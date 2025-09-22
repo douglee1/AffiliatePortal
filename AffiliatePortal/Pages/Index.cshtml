@@ -1,0 +1,35 @@
+﻿@page
+@using Microsoft.AspNetCore.Identity
+@using AffiliatePortal
+@inject SignInManager<Affiliate> SignInManager
+@model AffiliatePortal.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+@if (SignInManager.IsSignedIn(User))
+{
+    // --- CONTENT TO SHOW IF USER IS LOGGED IN ---
+    <div class="text-center">
+        <h1 class="display-4">Welcome Back!</h1>
+        <p class="lead">You are successfully logged in to your affiliate portal.</p>
+        <hr />
+        <!-- 
+            THIS IS THE FIXED BUTTON. 
+            The 'asp-page="/Dashboard"' attribute tells it exactly where to go.
+        -->
+        <a class="btn btn-primary btn-lg" asp-page="/Dashboard">Go to My Dashboard</a>
+    </div>
+}
+else
+{
+    // --- CONTENT TO SHOW IF USER IS LOGGED OUT (Our Login Card) ---
+    <div class="login-card">
+        <h2 class="mb-3">Affiliate Login</h2>
+        <p class="lead mb-4">
+            Please log in to access your dashboard and view your earnings.
+        </p>
+        <a href="/Identity/Account/Login" class="btn btn-primary btn-lg w-100">Log In Securely</a>
+    </div>
+}
+

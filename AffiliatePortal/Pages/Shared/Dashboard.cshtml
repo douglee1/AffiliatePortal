@@ -1,0 +1,40 @@
+﻿@page
+@model AffiliatePortal.DashboardModel
+@{
+    ViewData["Title"] = "My Dashboard";
+}
+
+<!-- Dashboard Header -->
+<div class="mb-4">
+    <h1>Welcome, @Model.AffiliateFirstName!</h1>
+    <p class="lead">Here is your central hub for tracking your success.</p>
+    <hr />
+</div>
+
+<!-- Main Dashboard Layout (Two Columns) -->
+<div class="dashboard-layout">
+
+    <!-- Left Column: Navigation Tabs -->
+    <div class="dashboard-nav">
+        <div class="nav flex-column nav-pills">
+            <a class="nav-link active" href="#">Home</a>
+            <a class="nav-link" href="#">Sub Affiliate Web</a>
+            <a class="nav-link" href="#">Promotions</a>
+            <a class="nav-link" href="#">Request Payout</a>
+        </div>
+    </div>
+
+    <!-- Right Column: Content Area -->
+    <div class="dashboard-content">
+
+        <!-- This is the content for the "Home" tab -->
+        <h2>Dashboard Home</h2>
+        <p>Welcome to your main dashboard. Your key statistics will be displayed here.</p>
+        <hr>
+        <h4>Your Unique Referral Code</h4>
+        <p>Share this code with your referrals:</p>
+        <input type="text" class="form-control" value="@Model.ReferralCode" readonly />
+
+    </div>
+
+</div>
